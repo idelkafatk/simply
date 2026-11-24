@@ -1,0 +1,11 @@
+{{!--
+  The author's intro on the first page of home: the content of the Ghost page
+  "about", so the text is edited in Ghost, not in the theme. On a phone only the
+  greeting and the first paragraph show; "Ещё о себе" opens the rest in place.
+--}}
+{{#get "pages" filter="slug:about" limit="1"}}
+    {{#foreach pages}}
+    <section class="intro content js-intro">{{content}}</section>
+    <button class="intro-more" type="button" onclick="this.previousElementSibling.classList.add('is-open');this.remove()">Ещё о себе</button>
+    {{/foreach}}
+{{/get}}

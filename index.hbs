@@ -1,6 +1,8 @@
 {{!< default}}
-{{!-- Home and the topic channels from routes.yaml: no intro, just the list. --}}
+{{!-- Home and the topic channels from routes.yaml; the first page of home opens with the intro. --}}
 {{#contentFor "special_body_class"}}is-list{{/contentFor}}
+
+{{#is "home"}}{{> "site/intro"}}{{/is}}
 
 {{#match relativeUrl "~^" "/notes/"}}
     {{> "site/post-list" extra=(t "Notes")}}

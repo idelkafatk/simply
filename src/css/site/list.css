@@ -235,3 +235,97 @@
     display: none;
   }
 }
+
+/* The intro on the first page of home: the "about" page, in the post text font */
+.intro {
+  margin: 20px 0 28px;
+}
+
+.intro h2 {
+  font-family: var(--font);
+  font-size: 30px;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.intro > :last-child {
+  margin-bottom: 0;
+}
+
+/* Contacts list in the intro: no bullets, an icon at the start of each line,
+   picked by the link's address, so the text stays plain in Ghost. Same stroke
+   icons as partials/site/icon.hbs. */
+.intro.content ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.intro li:has(a[href*="t.me/"], a[href*="threads."])::before {
+  background: currentColor;
+  content: "";
+  display: inline-block;
+  height: 1em;
+  margin-right: 0.5em;
+  mask: var(--icon) center / contain no-repeat;
+  vertical-align: -0.12em;
+  width: 1em;
+}
+
+.intro li:has(a[href*="t.me/"]) {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 10l-4 4 6 6 4-16-18 7 4 2 2 6 3-4'/%3E%3C/svg%3E");
+}
+
+.intro li:has(a[href*="t.me/"][href*="bot"]) {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20l1.3-3.9C2 12.7 2.9 8.2 6.4 5.7c3.5-2.5 8.6-2.3 11.8.5 3.3 2.8 3.7 7.3 1 10.5-2.6 3.2-7.6 4.2-11.5 2.3L3 20'/%3E%3C/svg%3E");
+}
+
+.intro li:has(a[href*="threads."]) {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7.5C17.667 4.5 15.333 3 12 3c-5 0-8 2.5-8 9s3.5 9 8 9 7-3 7-5-1-5-7-5c-2.5 0-3 1.25-3 2.5 0 1.5 1 2.5 2.5 2.5 2.5 0 3.5-1.5 3.5-5s-2-4-3-4-1.833.333-2.5 1'/%3E%3C/svg%3E");
+}
+
+/* On a phone the intro is cut to the greeting and the first paragraph */
+.intro-more {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .intro:not(.is-open) > :nth-child(n+3) {
+    display: none;
+  }
+
+  .intro:not(.is-open) {
+    margin-bottom: 0;
+  }
+
+  /* the cut paragraph sits right on the button, no extra gap */
+  .intro:not(.is-open) > :nth-child(2) {
+    margin-bottom: 0;
+  }
+
+  .intro-more {
+    align-items: center;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    cursor: pointer;
+    display: inline-flex;
+    font: 500 15px/1 var(--font);
+    gap: 4px;
+    margin: 2px 0 12px;
+    min-height: 44px;
+    padding: 0;
+    transition: color 0.12s;
+  }
+
+  .intro-more::after {
+    background: currentColor;
+    content: "";
+    height: 16px;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+    width: 16px;
+  }
+
+  .intro-more:hover {
+    color: var(--text);
+  }
+}
