@@ -95,9 +95,14 @@
 }
 
 @media (max-width: 640px) {
-  /* no room in the 16px gutter: on a phone the arrow stands inline before the avatar */
+  /* no room in the 16px gutter: on a phone the arrow takes the avatar's 28px
+     place in a post, so the name stays where it is on the list */
   .me .arrow {
-    margin: 0 -4px 0 -4px;
+    margin: 0 4px;
     position: static;
+  }
+
+  body:not(.is-list) .me img {
+    display: none;
   }
 }

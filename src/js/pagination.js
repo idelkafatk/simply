@@ -103,9 +103,15 @@ import InfiniteScroll from 'infinite-scroll'
     if (!saved || !saved.pages) return
 
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
-    for (let i = 0; i < saved.pages && infScroll.canLoad; i++) {
-      try { await infScroll.loadNextPage() } catch (e) { break }
-    }
+    // one page at a time, also when a scroll has already started loading it
+    const loadOne = () => new Promise(resolve => {
+      if (!infScroll.canLoad) return resolve(false)
+      infScroll.once('append', () => resolve(true))
+      infScroll.once('last', () => resolve(false))
+      infScroll.once('error', () => resolve(false))
+      if (!infScroll.isLoading) infScroll.loadNextPage()
+    })
+    while (appendedPages < saved.pages && await loadOne()) {}
     window.scrollTo(0, saved.y)
   }
 
