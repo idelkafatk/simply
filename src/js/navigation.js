@@ -33,6 +33,22 @@ const setLoading = isLoading => {
 
 window.simplyStartNavigation = () => setLoading(true)
 
+// The back arrow in a post links home. When the reader came from a list on
+// this site (home, a topic, notes, a tag), go back in history instead: the
+// browser then returns to the same spot in that list.
+const isListPath = path => path === '/' || /^\/(life|trips|tech|notes|tag|page)\//.test(path)
+const backArrow = document.querySelector('.bar .me')
+if (backArrow && !document.body.classList.contains('is-list')) {
+  backArrow.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    let from
+    try { from = new URL(document.referrer) } catch (e) { return }
+    if (from.origin !== window.location.origin || !isListPath(from.pathname) || window.history.length < 2) return
+    event.preventDefault()
+    window.history.back()
+  })
+}
+
 const shouldShowLoading = (event, link) => {
   if (event.defaultPrevented || event.button !== 0) return false
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false

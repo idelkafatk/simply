@@ -1,8 +1,8 @@
 {{!< default}}
-{{!-- Home and the topic channels from routes.yaml; the first page of home opens with the intro. --}}
+{{!-- Home and the topic channels from routes.yaml; the first page of home and of each topic (/life/, /trips/, /tech/) opens with the intro. --}}
 {{#contentFor "special_body_class"}}is-list{{/contentFor}}
 
-{{#is "home"}}{{> "site/intro"}}{{/is}}
+{{#is "home"}}{{> "site/intro"}}{{else}}{{#match relativeUrl "/life/"}}{{> "site/intro"}}{{else match relativeUrl "/trips/"}}{{> "site/intro"}}{{else match relativeUrl "/tech/"}}{{> "site/intro"}}{{/match}}{{/is}}
 
 {{#match relativeUrl "~^" "/notes/"}}
     {{> "site/post-list" extra=(t "Notes")}}

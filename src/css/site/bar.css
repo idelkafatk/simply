@@ -95,8 +95,9 @@
 }
 
 @media (max-width: 640px) {
-  /* no room in a 16px gutter; avatar and name already lead home */
+  /* no room in the 16px gutter: on a phone the arrow stands inline before the avatar */
   .me .arrow {
-    display: none;
+    margin: 0 -4px 0 -4px;
+    position: static;
   }
 }
