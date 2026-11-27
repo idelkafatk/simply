@@ -25,5 +25,9 @@
     <p class="empty">Здесь пока пусто</p>
     {{/foreach}}
 </div>
+{{!-- Back to this list: put back the rows that scrolling had appended and
+  scroll to where the reader was, before the first paint (saved on pagehide by
+  src/js/pagination.js; kept for 30 minutes). --}}
+<script>(function(){var l=document.currentScript.previousElementSibling;l.dataset.serverRows=l.querySelectorAll('.js-story').length;try{var n=performance.getEntriesByType('navigation')[0];if(!n||n.type!=='back_forward')return;var s=JSON.parse(sessionStorage.getItem('list:'+location.pathname));if(!s||!s.pages||!s.html||Date.now()-s.at>18e5)return;l.insertAdjacentHTML('beforeend',s.html);l.dataset.restoredPages=s.pages;if(s.last)l.dataset.restoredLast='1';if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,s.y);document.addEventListener('DOMContentLoaded',function(){scrollTo(0,s.y)})}catch(e){}})()</script>
 
 {{pagination}}

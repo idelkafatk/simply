@@ -80,42 +80,33 @@ import InfiniteScroll from 'infinite-scroll'
 
   // Coming back to the list (the back arrow or the browser's back): the rows
   // that scrolling had appended are gone, so the browser cannot return to the
-  // same spot. Remember how many pages were appended and where the list was,
-  // and on the way back load those pages again, then scroll there.
+  // same spot. On leaving, keep those rows and the scroll position; on the way
+  // back the inline script in partials/site/post-list.hbs puts them back and
+  // scrolls before the first paint. Here only the pager learns about them.
   const stateKey = 'list:' + window.location.pathname
-  let appendedPages = 0
+  const serverRows = Number($feedElement.dataset.serverRows) || $feedElement.querySelectorAll('.js-story').length
+  let appendedPages = Number($feedElement.dataset.restoredPages) || 0
+  if (appendedPages) {
+    infScroll.pageIndex += appendedPages
+    if ($feedElement.dataset.restoredLast) {
+      infScroll.canLoad = false
+      hideButton()
+    }
+  }
   infScroll.on('append', function () { appendedPages++ })
 
   window.addEventListener('pagehide', function () {
     try {
-      window.sessionStorage.setItem(stateKey, JSON.stringify({ pages: appendedPages, y: window.scrollY }))
+      const rows = Array.from($feedElement.querySelectorAll('.js-story')).slice(serverRows)
+      window.sessionStorage.setItem(stateKey, JSON.stringify({
+        pages: appendedPages,
+        last: !infScroll.canLoad,
+        y: window.scrollY,
+        at: Date.now(),
+        html: rows.map(row => row.outerHTML).join('')
+      }))
     } catch (e) {}
   })
-
-  const restoreList = async () => {
-    const navigation = window.performance.getEntriesByType
-      ? window.performance.getEntriesByType('navigation')[0]
-      : null
-    if (!navigation || navigation.type !== 'back_forward') return
-
-    let saved
-    try { saved = JSON.parse(window.sessionStorage.getItem(stateKey)) } catch (e) {}
-    if (!saved || !saved.pages) return
-
-    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
-    // one page at a time, also when a scroll has already started loading it
-    const loadOne = () => new Promise(resolve => {
-      if (!infScroll.canLoad) return resolve(false)
-      infScroll.once('append', () => resolve(true))
-      infScroll.once('last', () => resolve(false))
-      infScroll.once('error', () => resolve(false))
-      if (!infScroll.isLoading) infScroll.loadNextPage()
-    })
-    while (appendedPages < saved.pages && await loadOne()) {}
-    window.scrollTo(0, saved.y)
-  }
-
-  restoreList()
 
   $viewMoreButton.addEventListener('click', function () {
     infScroll.options.loadOnScroll = true
