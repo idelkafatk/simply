@@ -78,6 +78,39 @@ import InfiniteScroll from 'infinite-scroll'
     $errorStatus.hidden = false
   })
 
+  // Coming back to the list (the back arrow or the browser's back): the rows
+  // that scrolling had appended are gone, so the browser cannot return to the
+  // same spot. Remember how many pages were appended and where the list was,
+  // and on the way back load those pages again, then scroll there.
+  const stateKey = 'list:' + window.location.pathname
+  let appendedPages = 0
+  infScroll.on('append', function () { appendedPages++ })
+
+  window.addEventListener('pagehide', function () {
+    try {
+      window.sessionStorage.setItem(stateKey, JSON.stringify({ pages: appendedPages, y: window.scrollY }))
+    } catch (e) {}
+  })
+
+  const restoreList = async () => {
+    const navigation = window.performance.getEntriesByType
+      ? window.performance.getEntriesByType('navigation')[0]
+      : null
+    if (!navigation || navigation.type !== 'back_forward') return
+
+    let saved
+    try { saved = JSON.parse(window.sessionStorage.getItem(stateKey)) } catch (e) {}
+    if (!saved || !saved.pages) return
+
+    if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual'
+    for (let i = 0; i < saved.pages && infScroll.canLoad; i++) {
+      try { await infScroll.loadNextPage() } catch (e) { break }
+    }
+    window.scrollTo(0, saved.y)
+  }
+
+  restoreList()
+
   $viewMoreButton.addEventListener('click', function () {
     infScroll.options.loadOnScroll = true
   })
