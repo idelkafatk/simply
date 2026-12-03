@@ -162,16 +162,63 @@
 
 /* 404 and offline */
 .not-found {
-  padding-bottom: 24px;
+  padding-bottom: 8px;
 }
 
 .not-found .btn-ghost {
   margin-top: 8px;
 }
 
+/* the drawn box: its paper melts into the page like the list covers */
+.nf-art {
+  display: block;
+  height: auto;
+  margin: 28px 0 12px -14px;
+  mix-blend-mode: multiply;
+  width: 200px;
+}
+
+.dark .nf-art {
+  mix-blend-mode: lighten;
+}
+
+.not-found .nf-art + .post-title {
+  margin-top: 0;
+}
+
+.nf-text {
+  color: var(--muted);
+  margin: 0 0 20px;
+  max-width: 34em;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nf-actions .btn svg {
+  height: 18px;
+  margin-right: 6px;
+  width: 18px;
+}
+
+.nf-actions .btn-ghost {
+  margin-top: 0;
+}
+
+.nf-latest {
+  margin-top: 28px;
+}
+
 @media (max-width: 640px) {
   .post-title {
     font-size: 30px;
+  }
+
+  .nf-art {
+    width: 176px;
   }
 
   /* two equal halves on a phone */

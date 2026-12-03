@@ -1,7 +1,23 @@
 {{!< default}}
+{{!-- 404: a hand-drawn empty box (light/dark pair, swapped by src/js/main.js),
+  one line, search and home, then the latest posts in the same rows as home. --}}
 {{#contentFor "special_body_class"}}is-post is-error{{/contentFor}}
 
 <article class="post not-found">
-    <h1 class="post-title">Страница не найдена</h1>
-    <a class="btn-ghost" href="{{@site.url}}/">На главную</a>
+    <img class="nf-art" src="{{asset "images/404-box-light.jpg"}}" width="360" height="279" alt="">
+    <h1 class="post-title">Тут пусто</h1>
+    <p class="nf-text">Такой страницы нет. Может, ссылка устарела или заметку переименовали.</p>
+    <div class="nf-actions">
+        <button class="btn" type="button" data-search-open aria-haspopup="dialog" aria-controls="search-sheet">{{> "site/icon" name="search"}}Найти заметку</button>
+        <a class="btn-ghost" href="{{@site.url}}/">На главную</a>
+    </div>
 </article>
+
+{{#get "posts" limit="5" include="tags"}}
+{{#if posts}}
+<section class="nf-latest">
+    <h2 class="month">Свежие заметки</h2>
+    {{#foreach posts}}{{> "site/row"}}{{/foreach}}
+</section>
+{{/if}}
+{{/get}}
