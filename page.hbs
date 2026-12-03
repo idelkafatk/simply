@@ -3,6 +3,13 @@
 {{#contentFor "special_body_class"}}is-post is-page{{/contentFor}}
 
 {{#post}}
+{{#match slug "about"}}
+{{!-- "Обо мне" is the same text as the intro on home: it opens with its own
+  greeting, so no page title, and the contacts get the intro's icons. --}}
+<article class="post">
+    <div class="content post-body intro is-open about" id="post-body">{{content}}</div>
+</article>
+{{else}}
 <article class="post">
     {{#match @page.show_title_and_feature_image}}
     <h1 class="post-title">{{title}}</h1>
@@ -18,4 +25,5 @@
 
     <div class="content post-body" id="post-body">{{content}}</div>
 </article>
+{{/match}}
 {{/post}}

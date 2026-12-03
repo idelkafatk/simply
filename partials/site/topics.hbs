@@ -11,3 +11,6 @@
     <a href="{{@site.url}}/tech/"{{#match relativeUrl "~^" "/tech/"}} class="on" aria-current="page"{{/match}}>Технологии</a>
     {{#if extra}}<a href="{{relativeUrl}}" class="on" aria-current="page">{{extra}}</a>{{/if}}
 </nav>
+{{!-- A long fifth tab (the author's name) may still not fit: scroll it into
+  view before the first paint, so the active tab is never cut by the edge. --}}
+{{#if extra}}<script>(function(){var n=document.currentScript.previousElementSibling,a=n.querySelector('.on');if(a&&a.offsetLeft+a.offsetWidth>n.clientWidth)n.scrollLeft=a.offsetLeft+a.offsetWidth-n.clientWidth})()</script>{{/if}}

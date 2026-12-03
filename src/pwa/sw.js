@@ -1,7 +1,7 @@
 /* global self caches fetch Request URL */
 
 const CACHE_PREFIX = 'idel-blog'
-const CACHE_VERSION = 'v19'
+const CACHE_VERSION = 'v20'
 const SEARCH_INDEX_PATH = '/ghost/api/content/posts/'
 const SHELL_CACHE = `${CACHE_PREFIX}-shell-${CACHE_VERSION}`
 const PAGE_CACHE = `${CACHE_PREFIX}-pages-${CACHE_VERSION}`

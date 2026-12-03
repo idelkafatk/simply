@@ -223,6 +223,16 @@
 }
 
 @media (max-width: 640px) {
+  /* five tabs (a tag or the author as the fifth) fit a phone */
+  .tabs {
+    font-size: 14px;
+    gap: 14px;
+  }
+
+  .intro.about h2:first-child {
+    font-size: 30px;
+  }
+
   .row {
     grid-template-columns: 72px minmax(0, 1fr);
   }
@@ -250,6 +260,18 @@
 
 .intro > :last-child {
   margin-bottom: 0;
+}
+
+/* the same text as its own page: the greeting is the page heading */
+.intro.about {
+  margin-top: 32px;
+}
+
+.intro.about h2:first-child {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 
 /* Contacts list in the intro: no bullets, an icon at the start of each line,

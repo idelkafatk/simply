@@ -165,9 +165,23 @@
   padding-bottom: 8px;
 }
 
-/* the 404 head sits in the middle of the column; the list below stays left */
-.is-error .not-found {
+/* the 404 and offline head sits in the middle of the column; the list below stays left */
+.not-found {
   text-align: center;
+}
+
+/* offline has both drawings inline (no network for a swap): show the theme's one */
+.not-found .nf-art-dark,
+.dark .not-found .nf-art-light {
+  display: none;
+}
+
+.dark .not-found .nf-art-dark {
+  display: block;
+}
+
+.is-offline .nf-art {
+  width: 280px;
 }
 
 .not-found .btn-ghost {
