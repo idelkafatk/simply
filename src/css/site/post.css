@@ -165,6 +165,11 @@
   padding-bottom: 8px;
 }
 
+/* the 404 head sits in the middle of the column; the list below stays left */
+.is-error .not-found {
+  text-align: center;
+}
+
 .not-found .btn-ghost {
   margin-top: 8px;
 }
@@ -173,7 +178,7 @@
 .nf-art {
   display: block;
   height: auto;
-  margin: 28px 0 12px -14px;
+  margin: 28px auto 12px;
   mix-blend-mode: multiply;
   width: 200px;
 }
@@ -188,13 +193,14 @@
 
 .nf-text {
   color: var(--muted);
-  margin: 0 0 20px;
-  max-width: 34em;
+  margin: 0 auto 20px;
+  max-width: 30em;
 }
 
 .nf-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px;
 }
 
@@ -209,7 +215,7 @@
 }
 
 .nf-latest {
-  margin-top: 28px;
+  margin-top: 40px;
 }
 
 @media (max-width: 640px) {
