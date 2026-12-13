@@ -315,11 +315,14 @@
   margin-bottom: 36px;
 }
 
+/* Each project highlights on hover like a post row: the padding sits inside
+   the tile and the grid is pulled out by the same amount, so the icons stay
+   on the text edge */
 .shelf {
   display: grid;
-  gap: 14px 20px;
+  gap: 0 4px;
   grid-template-columns: 1fr 1fr;
-  margin-top: 12px;
+  margin: 6px -8px 0;
 }
 
 .shelf a {
@@ -328,6 +331,12 @@
   display: flex;
   gap: 12px;
   min-width: 0;
+  padding: 8px;
+  transition: background 0.12s;
+}
+
+.shelf a:hover {
+  background: var(--surface);
 }
 
 .shelf img {
@@ -336,6 +345,11 @@
   flex: none;
   height: 48px;
   width: 48px;
+}
+
+/* Balance and Dino are drawn on white: multiply drops it on the hover tint */
+:root:not(.dark) .shelf img {
+  mix-blend-mode: multiply;
 }
 
 :root.dark .shelf img {
@@ -359,10 +373,6 @@
   font-size: 13px;
   font-style: normal;
   line-height: 1.35;
-}
-
-.shelf a:hover b {
-  color: var(--link);
 }
 
 /* On a phone the intro is cut to the greeting and the first paragraph */
