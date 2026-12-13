@@ -318,6 +318,33 @@
   margin-bottom: 36px;
 }
 
+/* The title with a quiet "Все" on the right, on the title's line */
+.projects-head {
+  align-items: baseline;
+  display: flex;
+  justify-content: space-between;
+}
+
+.projects-all {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.12s;
+}
+
+.projects-all:hover {
+  color: var(--text);
+}
+
+/* Home shows four; the whole list is on /projects/ */
+.shelf.is-short a:nth-child(n + 5) {
+  display: none;
+}
+
+.shelf.is-page {
+  margin-top: 16px;
+}
+
 /* Each project highlights on hover like a post row: the padding sits inside
    the tile and the grid is pulled out by the same amount, so the icons stay
    on the text edge */

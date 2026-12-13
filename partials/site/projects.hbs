@@ -1,16 +1,14 @@
 {{!--
-  "Мои проекты" shelf under the intro, like a shelf in the App Store: icon,
-  name and a two-word line. Keep it to four here; from the fifth project on,
-  add a "Все" link next to the title and a /projects/ page with the full list.
-  Links go straight to the project (App Store, TestFlight, the site).
-  Icons live in src/img/projects (the build copies them to assets/images).
+  "Мои проекты" shelf under the intro, like a shelf in the App Store. Home shows
+  the first four of partials/site/project-list.hbs; "Все" opens /projects/ (the
+  Ghost page with slug "projects", rendered by page.hbs) with every project.
 --}}
 <section class="projects" aria-labelledby="projects-title">
-    <h2 class="month" id="projects-title">Мои проекты</h2>
-    <div class="shelf">
-        <a href="https://testflight.apple.com/join/7yrqPseS"><img src="{{asset "images/projects/jumal.png"}}" alt="" width="48" height="48" loading="lazy"><span><b>Jumal</b><i>Афиша Кореи</i></span></a>
-        <a href="https://apps.apple.com/app/id6846483036"><img src="{{asset "images/projects/balance.png"}}" alt="" width="48" height="48" loading="lazy"><span><b>Balance</b><i>Баланс T-money</i></span></a>
-        <a href="https://itpecpractice.com/"><img src="{{asset "images/projects/itpec.png"}}" alt="" width="48" height="48" loading="lazy"><span><b>ITPEC</b><i>Экзамен ITPEC</i></span></a>
-        <a href="https://dino.idel.dev/"><img src="{{asset "images/projects/dino.png"}}" alt="" width="48" height="48" loading="lazy"><span><b>Dino</b><i>Слепая печать</i></span></a>
+    <div class="projects-head">
+        <h2 class="month" id="projects-title">Мои проекты</h2>
+        <a class="projects-all" href="/projects/">Все</a>
+    </div>
+    <div class="shelf is-short">
+        {{> "site/project-list"}}
     </div>
 </section>

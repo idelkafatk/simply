@@ -9,6 +9,15 @@
 <article class="post">
     <div class="content post-body intro is-open about" id="post-body">{{content}}</div>
 </article>
+{{else match slug "projects"}}
+{{!-- "Мои проекты": every project as on the home shelf, plus whatever the page itself says. --}}
+<article class="post">
+    <h1 class="post-title">{{title}}</h1>
+    <div class="shelf is-page">
+        {{> "site/project-list"}}
+    </div>
+    {{#if html}}<div class="content post-body" id="post-body">{{content}}</div>{{/if}}
+</article>
 {{else}}
 <article class="post">
     {{#match @page.show_title_and_feature_image}}
