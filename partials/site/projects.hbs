@@ -1,14 +1,13 @@
 {{!--
   "Мои проекты" shelf under the intro, like a shelf in the App Store. Home shows
-  the first four of partials/site/project-list.hbs; "Все" opens /projects/ (the
+  the first four of partials/site/project-list.hbs; "Все проекты" under them opens /projects/ (the
   Ghost page with slug "projects", rendered by page.hbs) with every project.
 --}}
 <section class="projects" aria-labelledby="projects-title">
-    <div class="projects-head">
-        <h2 class="month" id="projects-title">Мои проекты</h2>
-        <a class="projects-all" href="/projects/">Все</a>
-    </div>
+    <h2 class="month" id="projects-title">Мои проекты</h2>
     <div class="shelf is-short">
         {{> "site/project-list"}}
     </div>
+    {{!-- Under the shelf, quiet, as "All N events" under a day in Jumal: a grey line with an arrow, the whole width answers. --}}
+    <a class="projects-all" href="/projects/">Все проекты<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
 </section>
