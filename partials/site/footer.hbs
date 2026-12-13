@@ -1,10 +1,13 @@
 {{!--
-  Footer on every page: Telegram (theme setting), then an icon for each social
+  Footer on every page: email and Telegram (theme settings), then an icon for each social
   field filled in the author's Ghost profile, RSS, and the author's city on the
   right. Ghost has no Telegram field, hence the theme setting.
 --}}
 <footer class="foot">
     <div class="socials">
+        {{#if @custom.contact_email}}
+        <a href="mailto:{{@custom.contact_email}}" aria-label="Почта" title="{{@custom.contact_email}}">{{> "site/icon" name="mail"}}</a>
+        {{/if}}
         {{#if @custom.telegram_channel_url}}
         <a href="{{@custom.telegram_channel_url}}" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram">{{> "site/icon" name="telegram"}}</a>
         {{/if}}

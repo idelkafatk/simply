@@ -145,6 +145,11 @@
         "type": "text",
         "default": "https://t.me/idel_blog",
         "group": "post"
+      },
+      "contact_email": {
+        "type": "text",
+        "default": "mail@idel.blog",
+        "group": "post"
       }
     }
   },
