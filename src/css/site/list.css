@@ -233,8 +233,11 @@
     font-size: 30px;
   }
 
+  /* the phone gutter is 16px: the row tint gets the same 8px inset on both sides */
   .row {
     grid-template-columns: 72px minmax(0, 1fr);
+    margin: 0 -8px;
+    padding: 8px;
   }
 
   .thumb {
