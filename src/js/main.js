@@ -8,6 +8,7 @@ import docSelectorAll from './util/document-query-selector-all'
 import { initShareLink } from './util/share-link'
 import { initSearch } from './search'
 import { initSubscribe } from './subscribe'
+import { initTurnstile } from './turnstile'
 import { initGhostFrames } from './ghost-frames'
 
 const simplySetup = () => {
@@ -181,6 +182,7 @@ const simplySetup = () => {
   /* ---------------------------------------------------------- */
   initSearch()
   initSubscribe()
+  initTurnstile() // after initSubscribe: its address check runs first
 }
 
 document.addEventListener('DOMContentLoaded', simplySetup)
