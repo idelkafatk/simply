@@ -1,0 +1,9 @@
+{{!--
+  /moments/{slug}/: a moment's own address, so a shared link gets its own preview
+  (ghost_head takes the cover, the title and the excerpt). The page is the grid with
+  this moment open; closing it leaves the reader on /moments/. Rendered from post.hbs.
+--}}
+<h1 class="page-label">Моменты</h1>
+<div data-open-moment="{{slug}}" hidden></div>
+{{> "site/moments-grid"}}
+{{> "site/moments-viewer"}}

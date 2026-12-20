@@ -103,7 +103,7 @@ export function initMoments () {
     if (mv.hidden) { last = kb ? document.activeElement : null; if (!kb && document.activeElement) document.activeElement.blur(); mv.hidden = false; document.documentElement.style.overflow = 'hidden'; mv.classList.add('is-opening') }
     render()
   }
-  function close () { token++; clearTimeout(timer); mv.hidden = true; card.innerHTML = ''; if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search); document.documentElement.style.overflow = ''; if (last) last.focus() }
+  function close () { token++; clearTimeout(timer); mv.hidden = true; card.innerHTML = ''; if (window.location.hash) window.history.replaceState(null, '', window.location.pathname + window.location.search); if (/^\/moments\/[^/]+\/$/.test(window.location.pathname)) window.history.replaceState(null, '', '/moments/'); document.documentElement.style.overflow = ''; if (last) last.focus() }
   function fwd () { if (si < groups[gi].slides.length - 1) { si++; render() } else if (gi < groups.length - 1) open(gi + 1); else close() }
   function back () { if (si > 0) { si--; render() } else if (gi > 0) open(gi - 1) }
   // On a computer a tile whose moment opens with a video plays it silently under the mouse
@@ -125,7 +125,7 @@ export function initMoments () {
   document.addEventListener('keydown', function (e) { if (mv.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') fwd(); if (e.key === 'ArrowLeft') back() })
 
   // A moment has its own link: /moments/#slug opens it (home shows only 8, the grid has all)
-  function link (g) { return window.location.origin + '/moments/#' + g.slug }
+  function link (g) { return window.location.origin + '/moments/' + g.slug + '/' }
   function share (g, btn) {
     const url = link(g)
     pause()
@@ -140,7 +140,10 @@ export function initMoments () {
     const slug = decodeURIComponent(window.location.hash.slice(1))
     for (let i = 0; i < groups.length; i++) if (groups[i].slug === slug) return open(i)
   }
-  if (window.location.hash) fromHash()
+  // /moments/{slug}/ opens its moment; old /moments/#slug links still work
+  const openSlug = (document.querySelector('[data-open-moment]') || {}).dataset
+  if (openSlug && openSlug.openMoment) groups.forEach(function (g, i) { if (g.slug === openSlug.openMoment) open(i) })
+  else if (window.location.hash) fromHash()
   window.addEventListener('hashchange', fromHash)
 
   // Mouse wheel and the up and down keys move between moments, as in a video feed

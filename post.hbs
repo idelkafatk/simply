@@ -1,3 +1,4 @@
 {{!< default}}
-{{!-- Notes and articles share one layout: partials/site/post.hbs --}}
-{{> "site/post"}}
+{{!-- Notes and articles share one layout: partials/site/post.hbs.
+  A moment (#moment) lives at /moments/{slug}/ and opens in the story viewer instead. --}}
+{{#post}}{{#has tag="#moment"}}{{> "site/moment-page"}}{{else}}{{> "site/post" ..}}{{/has}}{{/post}}

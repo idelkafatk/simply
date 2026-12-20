@@ -6,10 +6,6 @@ routes:
   /offline/:
     template: offline
 
-  # All moments as a grid (moments.hbs); home shows the first 8.
-  /moments/:
-    template: moments
-
   # Topics on the home page: unions of existing tags, each with its own RSS.
   /life/:
     controller: channel
@@ -70,6 +66,14 @@ routes:
     template: index
 
 collections:
+  # Moments (#moment): the grid at /moments/ (moments.hbs), each moment at
+  # /moments/{slug}/ for its own link preview (post.hbs opens it in the viewer).
+  # Listed first: a post belongs to the first collection whose filter it matches.
+  /moments/:
+    permalink: /moments/{slug}/
+    template: moments
+    filter: 'tag:hash-moment'
+
   /:
     permalink: /{slug}/
     template: index

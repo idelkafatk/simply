@@ -1,0 +1,6 @@
+{{!-- Every moment, newest first, one grid with the date on each tile (/moments/ and /moments/{slug}/). --}}
+{{#get "posts" filter="tag:hash-moment" limit="all" order="published_at desc" as |moments|}}
+<div class="mo-page mo-grid" data-moments>
+    {{#foreach moments}}{{> "site/moment-tile"}}{{/foreach}}
+</div>
+{{/get}}
