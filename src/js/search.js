@@ -136,7 +136,9 @@ export const initSearch = () => {
     const key = root.dataset.searchKey
     const url = `${window.location.origin}/ghost/api/content/posts/` +
       `?key=${encodeURIComponent(key)}&limit=${INDEX_LIMIT}` +
-      '&fields=id,title,url,excerpt,plaintext,feature_image,published_at&formats=plaintext&order=published_at%20desc'
+      '&fields=id,title,url,excerpt,plaintext,feature_image,published_at&formats=plaintext&order=published_at%20desc' +
+      // moments (#moment) are not notes: they have no page of their own
+      '&filter=tag:-hash-moment'
 
     indexRequest = window.fetch(url)
       .then(response => {
@@ -255,7 +257,7 @@ export const initSearch = () => {
 
       // Force a reflow so the sheet animates in from its off-screen transform
       // instead of appearing in place.
-      void root.offsetWidth
+      void root.offsetWidth // eslint-disable-line no-void
     }
 
     rootEl.classList.toggle('is-search-open', open)

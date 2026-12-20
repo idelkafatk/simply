@@ -100,7 +100,10 @@
 
 {{#if @custom.show_prev_and_next_post}}{{#post}}
 <nav class="pn" aria-label="Соседние публикации">
-    {{#prev_post}}<a class="prev" href="{{url}}" title="{{title}}">{{> "site/icon" name="left"}}<span>{{title}}</span></a>{{else}}<span></span>{{/prev_post}}
-    {{#next_post}}<a class="next" href="{{url}}" title="{{title}}"><span>{{title}}</span>{{> "site/icon" name="right"}}</a>{{else}}<span></span>{{/next_post}}
+    {{!-- Neighbours by date without moments (#moment): prev_post/next_post cannot skip a tag.
+      Ghost puts the post's published_at into the filter as ISO; MySQL compares it as a date
+      (a local SQLite compares text and gets it wrong, the live site is fine). --}}
+    {{#get "posts" limit="1" order="published_at desc" filter="published_at:<'{{published_at}}'+tag:-hash-moment" as |older|}}{{#if older}}{{#foreach older}}<a class="prev" href="{{url}}" title="{{title}}">{{> "site/icon" name="left"}}<span>{{title}}</span></a>{{/foreach}}{{else}}<span></span>{{/if}}{{/get}}
+    {{#get "posts" limit="1" order="published_at asc" filter="published_at:>'{{published_at}}'+tag:-hash-moment" as |newer|}}{{#if newer}}{{#foreach newer}}<a class="next" href="{{url}}" title="{{title}}"><span>{{title}}</span>{{> "site/icon" name="right"}}</a>{{/foreach}}{{else}}<span></span>{{/if}}{{/get}}
 </nav>
 {{/post}}{{/if}}

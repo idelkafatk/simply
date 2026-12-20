@@ -10,6 +10,7 @@ import { initSearch } from './search'
 import { initSubscribe } from './subscribe'
 import { initTurnstile } from './turnstile'
 import { initGhostFrames } from './ghost-frames'
+import { initMoments } from './moments'
 
 const simplySetup = () => {
   const rootEl = document.documentElement
@@ -181,6 +182,7 @@ const simplySetup = () => {
   /* Search and subscribe
   /* ---------------------------------------------------------- */
   initSearch()
+  initMoments()
   initSubscribe()
   initTurnstile() // after initSubscribe: its address check runs first
 }
