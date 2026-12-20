@@ -10,12 +10,10 @@
 }
 
 .moments {
-  /* the ring band (4.5px) sits inside each tile: pull the row out by it so the
-     photos line up with the text column */
-  margin: -4.5px calc(-1 * var(--gutter, 16px));
-  padding: 0 calc(var(--gutter, 16px) - 4.5px);
+  margin: 0 calc(-1 * var(--gutter, 16px));
+  padding: 0 var(--gutter, 16px);
   display: flex;
-  gap: 6px;
+  gap: 10px;
   overflow-x: auto;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
@@ -27,37 +25,45 @@
 }
 
 .mo {
-  /* Every tile keeps a 4.5px band for the «new» ring (2.5px ring + 2px air), so the
-     photos stand the same distance apart whether a ring is shown or not. */
-  --ring: 4.5px;
-
+  /* The «new» ring is drawn on the tile's own edge, over the photo (2.5px accent,
+     then 2px of page colour), so every tile has the same outer edge and the gap
+     between neighbours is the same with a ring or without. */
   flex: none;
   position: relative;
   width: 136px;
   height: 220px;
   padding: 0;
   border: 0;
-  border-radius: calc(16px + var(--ring));
+  border-radius: 16px;
   background: none;
-  box-shadow: inset 0 0 0 2.5px transparent;
   cursor: pointer;
   font: inherit;
   outline: none;
-  transition: box-shadow 0.15s;
   text-decoration: none;
 }
 
-.mo.is-new {
-  box-shadow: inset 0 0 0 2.5px var(--accent);
+.mo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 2.5px transparent, inset 0 0 0 4.5px transparent;
+  transition: box-shadow 0.15s;
 }
 
-.mo:focus-visible {
-  box-shadow: inset 0 0 0 2.5px var(--text);
+.mo.is-new::after {
+  box-shadow: inset 0 0 0 2.5px var(--accent), inset 0 0 0 4.5px var(--bg);
+}
+
+.mo:focus-visible::after {
+  box-shadow: inset 0 0 0 2.5px var(--text), inset 0 0 0 4.5px var(--bg);
 }
 
 .mo-tile {
   position: absolute;
-  inset: var(--ring);
+  inset: 0;
   border-radius: 16px;
   background: var(--surface);
   overflow: hidden;
@@ -108,9 +114,7 @@
 }
 
 .mo-all {
-  border: var(--ring) solid transparent;
   background: var(--surface);
-  background-clip: padding-box;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -136,8 +140,8 @@
 }
 @media (min-width: 641px) {
   .moments {
-    margin-left: -4.5px;
-    margin-right: -4.5px;
+    margin-left: 0;
+    margin-right: 0;
     padding: 0;
   }
   .mo-arrow {
@@ -208,11 +212,7 @@
   aspect-ratio: 9/15;
 }
 
-.mo-page .mo {
-  --ring: 0px;
-}
-
-.mo-page .mo.is-new {
+.mo-page .mo.is-new::after {
   box-shadow: none;
 }
 
