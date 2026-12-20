@@ -1,12 +1,12 @@
 {{!--
   "Моменты" on home: tiles like stories, after the projects shelf. Each tile is a Ghost post
   with the internal tag #moment (hash-moment); its images and videos are the slides, card
-  captions are the captions. Newest change first, so adding a photo to a tile brings it to the
-  front. Home shows 8; with more, the last tile "Все" opens /moments/ (template moments.hbs).
+  captions are the captions. Newest moment first, by its date (published_at); editing a
+  moment or adding photos does not move it. Home shows 8; with more, the last tile "Все" opens /moments/ (template moments.hbs).
   The row scrolls sideways; on a computer it fades at the edges and gets arrows.
   Moment posts are filtered out of the feed in routes.yaml.
 --}}
-{{#get "posts" filter="tag:hash-moment" limit="8" order="updated_at desc" as |moments pages|}}
+{{#get "posts" filter="tag:hash-moment" limit="8" order="published_at desc" as |moments pages|}}
 {{#if moments}}
 <section class="mo-sec" aria-labelledby="moments-title">
     <h2 class="month" id="moments-title">Моменты</h2>
