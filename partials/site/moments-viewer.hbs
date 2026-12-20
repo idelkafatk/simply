@@ -115,6 +115,8 @@
     doc.querySelectorAll('img, video').forEach(function (m) {
       var video = m.tagName === 'VIDEO'
       var src = m.getAttribute('src') || (m.querySelector('source') || {}).src
+      // Photos in the viewer come in Ghost's 1000px copy (theme image size l), not the original
+      if (!video && src && src.indexOf('/content/images/') > -1 && src.indexOf('/content/images/size/') < 0) src = src.replace('/content/images/', '/content/images/size/w1000/')
       if (!src) return
       var fig = m.closest('figure'), cap = fig && fig.querySelector('figcaption')
       // a gallery has one caption for all its images: show it on the first only
