@@ -76,6 +76,10 @@
 .mv-snd{margin-left:auto}
 .mv-ibtn.is-done{color:var(--accent)}
 .mv-cap{position:absolute;left:18px;right:18px;bottom:22px;z-index:2;font-size:17px;line-height:1.4}
+.mv-cap span{display:block}
+.mv-post{display:inline-flex;align-items:center;gap:4px;margin-top:10px;height:36px;padding:0 10px 0 14px;border-radius:12px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font-size:14px;font-weight:500;text-decoration:none;transition:background .15s}
+.mv-post:hover{background:rgba(255,255,255,.3)}
+.mv-post svg{width:16px;height:16px}
 .mv-tap{position:absolute;top:80px;bottom:0;z-index:1;cursor:pointer}
 .mv-tap.l{left:0;width:35%}.mv-tap.r{right:0;width:65%}
 .mv-nav{position:fixed;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .15s}
@@ -114,11 +118,17 @@
       if (!src) return
       var fig = m.closest('figure'), cap = fig && fig.querySelector('figcaption')
       // a gallery has one caption for all its images: show it on the first only
-      var text = cap && capped.indexOf(fig) < 0 ? cap.innerHTML : ''
-      if (text) capped.push(fig)
+      // A caption is text, plus a link to the post the slide came from (the bot adds it)
+      var text = '', link = ''
+      if (cap && capped.indexOf(fig) < 0) {
+        var a = cap.querySelector('a')
+        if (a) { link = a.getAttribute('href'); a.remove() }
+        text = cap.textContent.trim()
+      }
+      if (text || link) capped.push(fig)
       // Ghost puts the real thumbnail on the figure; the video's own poster is a 1px gif
       var poster = video ? (fig && fig.getAttribute('data-kg-thumbnail')) || (/^data:/.test(m.getAttribute('poster') || 'data:') ? '' : m.getAttribute('poster')) : ''
-      slides.push({ video: video, src: src, poster: poster, cap: text })
+      slides.push({ video: video, src: src, poster: poster, cap: text, link: link })
     })
     var tile = b.querySelector('.mo-tile'), first = slides[0]
     if (!tile.querySelector('img') && first && (first.poster || !first.video)) tile.innerHTML = '<img src="' + (first.poster || first.src) + '" alt="" loading="lazy">'
@@ -153,8 +163,9 @@
       '<button class="mv-ibtn mv-share" type="button" aria-label="Поделиться">' + SHARE + '</button>' +
       '<button class="mv-ibtn mv-x" type="button" aria-label="Закрыть">' + X + '</button></div>' +
       '<div class="mv-tap l"></div><div class="mv-tap r"></div>' +
-      (s.cap ? '<div class="mv-cap">' + s.cap + '</div>' : '') +
+      (s.cap || s.link ? '<div class="mv-cap">' + (s.cap ? '<span></span>' : '') + (s.link ? '<a class="mv-post" href="' + s.link + '">Пост целиком' + A(1) + '</a>' : '') + '</div>' : '') +
       '<button class="mv-nav mv-prev" type="button" aria-label="Назад">' + A(0) + '</button><button class="mv-nav mv-next" type="button" aria-label="Дальше">' + A(1) + '</button>'
+    if (s.cap) card.querySelector('.mv-cap span').textContent = s.cap
     var media = card.querySelector('.mv-media'), bar = card.querySelector('.mv-bars i:nth-child(' + (si + 1) + ') b')
     card.querySelector('.mv-x').onclick = close
     card.querySelector('.mv-sub').onclick = function () { close() } // the theme opens the subscribe window from data-subscribe-open
