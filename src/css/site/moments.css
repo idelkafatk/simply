@@ -10,10 +10,12 @@
 }
 
 .moments {
-  margin: -6px calc(-1 * var(--gutter, 16px));
-  padding: 6px var(--gutter, 16px);
+  /* the ring band (4.5px) sits inside each tile: pull the row out by it so the
+     photos line up with the text column */
+  margin: -4.5px calc(-1 * var(--gutter, 16px));
+  padding: 0 calc(var(--gutter, 16px) - 4.5px);
   display: flex;
-  gap: 10px;
+  gap: 6px;
   overflow-x: auto;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
@@ -25,42 +27,39 @@
 }
 
 .mo {
+  /* Every tile keeps a 4.5px band for the «new» ring (2.5px ring + 2px air), so the
+     photos stand the same distance apart whether a ring is shown or not. */
+  --ring: 4.5px;
+
   flex: none;
   position: relative;
-  width: 112px;
-  height: 182px;
+  width: 136px;
+  height: 220px;
   padding: 0;
   border: 0;
-  border-radius: 16px;
-  background: var(--surface);
+  border-radius: calc(16px + var(--ring));
+  background: none;
+  box-shadow: inset 0 0 0 2.5px transparent;
   cursor: pointer;
   font: inherit;
-  outline: 2.5px solid transparent;
-  outline-offset: 2px;
-  transition: outline-color 0.15s;
+  outline: none;
+  transition: box-shadow 0.15s;
   text-decoration: none;
 }
 
 .mo.is-new {
-  outline-color: var(--accent);
-}
-
-.mo:focus {
-  outline-color: transparent;
-}
-
-.mo.is-new:focus {
-  outline-color: var(--accent);
+  box-shadow: inset 0 0 0 2.5px var(--accent);
 }
 
 .mo:focus-visible {
-  outline-color: var(--text);
+  box-shadow: inset 0 0 0 2.5px var(--text);
 }
 
 .mo-tile {
   position: absolute;
-  inset: 0;
+  inset: var(--ring);
   border-radius: 16px;
+  background: var(--surface);
   overflow: hidden;
 }
 
@@ -97,18 +96,21 @@
 
 .mo-t {
   position: absolute;
-  left: 10px;
-  right: 10px;
-  bottom: 9px;
+  left: 12px;
+  right: 12px;
+  bottom: 11px;
   z-index: 1;
   color: #fff;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.2;
   text-align: left;
 }
 
 .mo-all {
+  border: var(--ring) solid transparent;
+  background: var(--surface);
+  background-clip: padding-box;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -134,13 +136,9 @@
 }
 @media (min-width: 641px) {
   .moments {
-    margin-left: -6px;
-    margin-right: -6px;
-    padding: 6px;
-  }
-  .mo {
-    width: 128px;
-    height: 208px;
+    margin-left: -4.5px;
+    margin-right: -4.5px;
+    padding: 0;
   }
   .mo-arrow {
     position: absolute;
@@ -210,8 +208,12 @@
   aspect-ratio: 9/15;
 }
 
+.mo-page .mo {
+  --ring: 0px;
+}
+
 .mo-page .mo.is-new {
-  outline-color: transparent;
+  box-shadow: none;
 }
 
 .mo-date {
@@ -565,7 +567,44 @@
   .mv-bars {
     top: max(10px, env(safe-area-inset-top));
   }
+  /* on a phone the viewer is the whole screen: controls at thumb size */
   .mv-head {
     top: calc(max(10px, env(safe-area-inset-top)) + 12px);
+    left: 12px;
+    right: 4px;
+    gap: 10px;
+    font-size: 16px;
+  }
+  .mv-head img {
+    width: 36px;
+    height: 36px;
+  }
+  /* the month would push the buttons off a narrow screen */
+  .mv-head em {
+    display: none;
+  }
+  .mv-ibtn svg {
+    width: 26px;
+    height: 26px;
+  }
+  .mv-sub {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 15px;
+  }
+  .mv-cap {
+    left: 16px;
+    right: 16px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    font-size: 19px;
+  }
+  .mv-post {
+    height: 44px;
+    padding: 0 12px 0 16px;
+    font-size: 16px;
+  }
+  .mv-post svg {
+    width: 18px;
+    height: 18px;
   }
 }
