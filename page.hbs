@@ -12,10 +12,7 @@
 {{else match slug "projects"}}
 {{!-- "Мои проекты": every project as on the home shelf, plus whatever the page itself says. --}}
 <article class="post">
-    <div class="not-found page-hero">
-        <img class="nf-art" src="{{asset "images/projects-light.jpg"}}" width="360" height="189" alt="">
-        <h1 class="post-title">{{title}}</h1>
-    </div>
+    <h1 class="page-label">{{title}}</h1>
     <div class="shelf is-page">
         {{> "site/project-list"}}
     </div>

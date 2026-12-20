@@ -228,6 +228,16 @@
   margin-top: 0;
 }
 
+/* a list page (Мои проекты, Моменты): the list speaks for itself, the title is a quiet label in the middle */
+.page-label {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  margin: 28px 0 20px;
+  text-align: center;
+}
+
 .nf-latest {
   margin-top: 40px;
 }
