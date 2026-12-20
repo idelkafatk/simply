@@ -6,20 +6,24 @@ routes:
   /offline/:
     template: offline
 
+  # All moments as a grid (moments.hbs); home shows the first 8.
+  /moments/:
+    template: moments
+
   # Topics on the home page: unions of existing tags, each with its own RSS.
   /life/:
     controller: channel
-    filter: 'tag:[korea,relocation,life]'
+    filter: 'tag:[korea,relocation,life]+tag:-hash-moment'
     template: index
 
   /trips/:
     controller: channel
-    filter: 'tag:[japan,travel]'
+    filter: 'tag:[japan,travel]+tag:-hash-moment'
     template: index
 
   /tech/:
     controller: channel
-    filter: 'tag:[tech]'
+    filter: 'tag:[tech]+tag:-hash-moment'
     template: index
 
   # Notes live in the main collection now (so /rss/ carries them); /notes/
@@ -69,6 +73,7 @@ collections:
   /:
     permalink: /{slug}/
     template: index
+    filter: 'tag:-hash-moment'
 
 taxonomies:
   tag: /tag/{slug}/

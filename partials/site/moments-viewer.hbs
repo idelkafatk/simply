@@ -1,0 +1,231 @@
+{{!--
+  Styles and script for "Моменты": the tile row (home), the grid (/moments/) and the
+  story viewer. Slides come from each tile's <template> (the post content): images and
+  videos, figcaption = caption. A slide's progress starts only when its media is ready
+  (three dots until then); the next slide is fetched ahead. Seen tiles (localStorage by
+  updated_at) lose the orange outline. Inline for now; moves to src/css + src/js on port.
+--}}
+<div class="mv" data-mv hidden><div class="mv-card" role="dialog" aria-modal="true" aria-label="Моменты"></div></div>
+<style>
+.mo-sec{margin-top:8px;margin-bottom:28px}
+.mo-wrap{position:relative}
+.moments{margin:0 calc(-1*var(--gutter,16px));padding:4px var(--gutter,16px);display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.moments::-webkit-scrollbar{display:none}
+.mo{flex:none;position:relative;width:104px;height:168px;padding:0;border:0;border-radius:16px;background:var(--surface);cursor:pointer;font:inherit;outline:2.5px solid transparent;outline-offset:2px;transition:outline-color .15s;text-decoration:none}
+.mo.is-new{outline-color:var(--accent)}
+.mo:focus{outline-color:transparent}.mo.is-new:focus{outline-color:var(--accent)}
+.mo:focus-visible{outline-color:var(--text)}
+.mo-tile{position:absolute;inset:0;border-radius:16px;overflow:hidden}
+.mo-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.mo-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
+.mo:hover .mo-tile img{transform:scale(1.04)}
+.mo-t{position:absolute;left:10px;right:10px;bottom:9px;z-index:1;color:#fff;font-size:13px;font-weight:500;line-height:1.2;text-align:left}
+.mo-all{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--text);font-size:14px;font-weight:500;transition:background .15s}
+.mo-all:hover{background:color-mix(in srgb,var(--text) 9%,var(--bg))}
+.mo-all-n{font-size:22px;font-weight:600}
+.mo-arrow{display:none}
+@media (min-width:641px){
+ .moments{margin-left:0;margin-right:0;padding:4px 3px}
+ .mo-wrap.fade-r .moments{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent)}
+ .mo-wrap.fade-l .moments{-webkit-mask-image:linear-gradient(90deg,transparent,#000 72px);mask-image:linear-gradient(90deg,transparent,#000 72px)}
+ .mo-wrap.fade-l.fade-r .moments{-webkit-mask-image:linear-gradient(90deg,transparent,#000 72px,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,transparent,#000 72px,#000 calc(100% - 72px),transparent)}
+ .mo-arrow{position:absolute;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .15s,background .15s}
+ .mo-arrow:hover{background:var(--surface)}
+ .mo-arrow:focus:not(:focus-visible){outline:none}
+ .mo-arrow-l{left:-6px}.mo-arrow-r{right:-6px}
+ .mo-wrap.fade-l .mo-arrow-l,.mo-wrap.fade-r .mo-arrow-r{opacity:1;pointer-events:auto}
+}
+.mo-h1{font-size:30px;font-weight:700;margin:24px 0 20px}
+.mo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;overflow:visible;margin:0 0 40px;padding:3px}
+.mo-grid .mo{width:auto;height:auto;aspect-ratio:9/14}
+@media (max-width:640px){.mo-grid{grid-template-columns:repeat(3,1fr);gap:8px}}
+.mv{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(10,10,12,.88);backdrop-filter:blur(8px);--cw:calc(min(88vh,820px)*9/16)}
+.mv[hidden]{display:none}
+.mv-card{background-size:cover!important;background-position:center!important;touch-action:none;transition:transform .2s;position:relative;height:min(88vh,820px);aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#111;color:#fff;user-select:none;-webkit-user-select:none}
+.mv-media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s}
+.mv-media.ready{opacity:1}
+.mv-card .dots-loader{position:absolute;inset:0;justify-content:center;color:#fff;z-index:1}
+.mv-card.ready .dots-loader{display:none}
+.mv-card::before,.mv-card::after{content:"";position:absolute;left:0;right:0;z-index:1;pointer-events:none}
+.mv-card::before{top:0;height:120px;background:linear-gradient(rgba(0,0,0,.5),transparent)}
+.mv-card::after{bottom:0;height:200px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.mv-bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:2}
+.mv-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.mv-bars b{display:block;height:100%;width:0;background:#fff}
+.mv-bars .done b{width:100%}
+.mv-head{position:absolute;top:24px;left:14px;right:6px;display:flex;align-items:center;gap:10px;z-index:3;font-size:14px}
+.mv-head img{width:32px;height:32px;border-radius:50%}
+.mv-head b{font-weight:600}.mv-head em{font-style:normal;opacity:.75}
+.mv-ibtn{width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:color .15s}
+.mv-ibtn:hover{color:var(--accent)}
+.mv-snd{margin-left:auto}.mv-snd[hidden]+.mv-x{margin-left:auto}
+.mv-cap{position:absolute;left:18px;right:18px;bottom:22px;z-index:2;font-size:17px;line-height:1.4}
+.mv-tap{position:absolute;top:80px;bottom:0;z-index:1;cursor:pointer}
+.mv-tap.l{left:0;width:35%}.mv-tap.r{right:0;width:65%}
+.mv-nav{position:fixed;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .15s}
+.mv-nav:hover{background:rgba(255,255,255,.26)}
+.mv-prev{left:calc(50% - var(--cw)/2 - 64px)}.mv-next{left:calc(50% + var(--cw)/2 + 20px)}
+@media (max-width:640px){
+ .mv{background:#000}
+ .mv-card{height:100%;width:100%;aspect-ratio:auto;border-radius:0}
+ .mv-nav{display:none}
+ .mv-bars{top:max(10px,env(safe-area-inset-top))}
+ .mv-head{top:calc(max(10px,env(safe-area-inset-top)) + 12px)}
+}
+</style>
+<script>
+(function () {
+  var row = document.querySelector('[data-moments]'), mv = document.querySelector('[data-mv]')
+  if (!row || !mv) return
+  var card = mv.firstElementChild, KEY = 'moments-seen', DUR = 5000, MAXV = 30000
+  var seen = {}; try { seen = JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) {}
+  var avatar = (document.querySelector('.bar img') || {}).src || ''
+  var muted = true
+  var svg = function (d, w) { return '<svg width="' + (w || 22) + '" height="' + (w || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>' }
+  var X = svg('M18 6L6 18M6 6l12 12')
+  var MUTE = svg('M11 5 6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6')
+  var SOUND = svg('M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14')
+  var A = function (r) { return svg(r ? 'm9 6 6 6-6 6' : 'm15 6-6 6 6 6', 20) }
+
+  // Slides of every tile, read from the post content in its <template>
+  var groups = [].map.call(row.querySelectorAll('button.mo'), function (b) {
+    var doc = b.querySelector('template').content, slides = [], capped = []
+    doc.querySelectorAll('img, video').forEach(function (m) {
+      var video = m.tagName === 'VIDEO'
+      var src = m.getAttribute('src') || (m.querySelector('source') || {}).src
+      if (!src) return
+      var fig = m.closest('figure'), cap = fig && fig.querySelector('figcaption')
+      // a gallery has one caption for all its images: show it on the first only
+      var text = cap && capped.indexOf(fig) < 0 ? cap.innerHTML : ''
+      if (text) capped.push(fig)
+      // Ghost puts the real thumbnail on the figure; the video's own poster is a 1px gif
+      var poster = video ? (fig && fig.getAttribute('data-kg-thumbnail')) || (/^data:/.test(m.getAttribute('poster') || 'data:') ? '' : m.getAttribute('poster')) : ''
+      slides.push({ video: video, src: src, poster: poster, cap: text })
+    })
+    var tile = b.querySelector('.mo-tile'), first = slides[0]
+    if (!tile.querySelector('img') && first && (first.poster || !first.video)) tile.innerHTML = '<img src="' + (first.poster || first.src) + '" alt="" loading="lazy">'
+    if (seen[b.dataset.id] !== b.dataset.upd) b.classList.add('is-new')
+    return { el: b, slides: slides, month: new Date(b.dataset.date).toLocaleDateString('ru', { month: 'long' }) }
+  }).filter(function (g) { return g.slides.length })
+
+  var gi = 0, si = 0, timer, last, token = 0, cache = {}, run = null, paused = false
+  function preload (s) {
+    if (!s || cache[s.src]) return
+    if (s.video) { var v = document.createElement('video'); v.preload = 'auto'; v.muted = true; v.src = s.src; cache[s.src] = v } else { var i = new Image(); i.src = s.src; cache[s.src] = i }
+  }
+  function nextSlide () { var g = groups[gi]; return si < g.slides.length - 1 ? g.slides[si + 1] : groups[gi + 1] && groups[gi + 1].slides[0] }
+  function markSeen (g) { seen[g.el.dataset.id] = g.el.dataset.upd; g.el.classList.remove('is-new'); try { localStorage.setItem(KEY, JSON.stringify(seen)) } catch (e) {} }
+
+  function render () {
+    var g = groups[gi], s = g.slides[si], my = ++token
+    clearTimeout(timer); run = null; paused = false
+    card.classList.remove('ready')
+    card.style.background = s.video && s.poster ? '#111 url("' + s.poster + '")' : (s.video ? '' : '#111 url("' + s.src + '")')
+    card.innerHTML = (s.video
+      ? '<video class="mv-media" src="' + s.src + '"' + (s.poster ? ' poster="' + s.poster + '"' : '') + ' playsinline preload="auto"></video>'
+      : '<img class="mv-media" src="' + s.src + '" alt="">') +
+      '<span class="dots-loader" aria-hidden="true"><span></span><span></span><span></span></span>' +
+      '<div class="mv-bars">' + g.slides.map(function (_, i) { return '<i class="' + (i < si ? 'done' : '') + '"><b></b></i>' }).join('') + '</div>' +
+      '<div class="mv-head"><img src="' + avatar + '" alt=""><b>idel</b><em>' + g.month + '</em>' +
+      '<button class="mv-ibtn mv-snd" type="button" aria-label="Звук"' + (s.video ? '' : ' hidden') + '>' + (muted ? MUTE : SOUND) + '</button>' +
+      '<button class="mv-ibtn mv-x" type="button" aria-label="Закрыть">' + X + '</button></div>' +
+      '<div class="mv-tap l"></div><div class="mv-tap r"></div>' +
+      (s.cap ? '<div class="mv-cap">' + s.cap + '</div>' : '') +
+      '<button class="mv-nav mv-prev" type="button" aria-label="Назад">' + A(0) + '</button><button class="mv-nav mv-next" type="button" aria-label="Дальше">' + A(1) + '</button>'
+    var media = card.querySelector('.mv-media'), bar = card.querySelector('.mv-bars i:nth-child(' + (si + 1) + ') b')
+    card.querySelector('.mv-x').onclick = close
+    card.querySelector('.l').onclick = back
+    card.querySelector('.r').onclick = fwd
+    card.querySelector('.mv-prev').onclick = back
+    card.querySelector('.mv-next').onclick = fwd
+    card.querySelector('.mv-snd').onclick = function () { muted = !muted; media.muted = muted; this.innerHTML = muted ? MUTE : SOUND }
+    function start (dur) {
+      if (my !== token) return
+      card.classList.add('ready'); media.classList.add('ready')
+      bar.style.transition = 'width ' + dur + 'ms linear'
+      requestAnimationFrame(function () { requestAnimationFrame(function () { bar.style.width = '100%' }) })
+      timer = setTimeout(fwd, dur); run = { bar: bar, dur: dur, at: Date.now(), media: s.video ? media : null }
+      preload(nextSlide())
+    }
+    if (s.video) {
+      media.muted = muted
+      media.addEventListener('canplay', function () { media.play().catch(function () { media.muted = muted = true; media.play() }); start(Math.min((media.duration || 5) * 1000, MAXV)) }, { once: true })
+      media.addEventListener('error', function () { start(1500) }, { once: true })
+    } else if (media.complete && media.naturalWidth) start(DUR)
+    else { media.onload = function () { start(DUR) }; media.onerror = function () { start(1500) } }
+  }
+  function open (g, s, kb) {
+    gi = g; si = s || 0; markSeen(groups[gi])
+    if (mv.hidden) { last = kb ? document.activeElement : null; if (!kb && document.activeElement) document.activeElement.blur(); mv.hidden = false; document.documentElement.style.overflow = 'hidden' }
+    render()
+  }
+  function close () { token++; clearTimeout(timer); mv.hidden = true; card.innerHTML = ''; document.documentElement.style.overflow = ''; if (last) last.focus() }
+  function fwd () { if (si < groups[gi].slides.length - 1) { si++; render() } else if (gi < groups.length - 1) open(gi + 1); else close() }
+  function back () { if (si > 0) { si--; render() } else if (gi > 0) open(gi - 1) }
+  groups.forEach(function (g, i) {
+    g.el.onclick = function (e) { open(i, 0, e.detail === 0) }
+    g.el.addEventListener('pointerenter', function () { preload(g.slides[0]) })
+  })
+  mv.addEventListener('click', function (e) { if (e.target === mv) close() })
+  document.addEventListener('keydown', function (e) { if (mv.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') fwd(); if (e.key === 'ArrowLeft') back() })
+
+  // Hold to pause; on a phone swipe sideways for the next or previous moment, down to close
+  function pause () {
+    if (!run || paused) return
+    paused = true; clearTimeout(timer)
+    run.left = run.dur - (Date.now() - run.at)
+    run.bar.style.transition = 'none'; run.bar.style.width = getComputedStyle(run.bar).width
+    if (run.media) run.media.pause()
+  }
+  function resume () {
+    if (!run || !paused) return
+    paused = false; run.at = Date.now() - (run.dur - run.left)
+    run.bar.style.transition = 'width ' + run.left + 'ms linear'
+    requestAnimationFrame(function () { run && (run.bar.style.width = '100%') })
+    timer = setTimeout(fwd, run.left)
+    if (run.media) run.media.play().catch(function () {})
+  }
+  var t0 = null, moved = false, holdT
+  card.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('button')) return
+    t0 = { x: e.clientX, y: e.clientY, at: Date.now() }; moved = false
+    holdT = setTimeout(pause, 180)
+  })
+  card.addEventListener('pointermove', function (e) {
+    if (!t0) return
+    var dx = e.clientX - t0.x, dy = e.clientY - t0.y
+    if (Math.abs(dx) > 10 || Math.abs(dy) > 10) { moved = true; clearTimeout(holdT) }
+    if (e.pointerType !== 'mouse' && moved) card.style.transform = Math.abs(dy) > Math.abs(dx) && dy > 0 ? 'translateY(' + dy + 'px)' : 'translateX(' + dx * 0.4 + 'px)'
+  })
+  function endGesture (e) {
+    if (!t0) return
+    clearTimeout(holdT)
+    var dx = e.clientX - t0.x, dy = e.clientY - t0.y, long = Date.now() - t0.at > 250
+    t0 = null; card.style.transform = ''
+    if (moved && e.pointerType !== 'mouse') {
+      if (dy > 90 && dy > Math.abs(dx)) return close()
+      if (dx < -50 && Math.abs(dx) > Math.abs(dy)) return gi < groups.length - 1 ? open(gi + 1) : close()
+      if (dx > 50 && Math.abs(dx) > Math.abs(dy)) return gi > 0 ? open(gi - 1) : resume()
+      return resume()
+    }
+    if (paused) { resume(); if (long) suppress = true }
+  }
+  var suppress = false
+  card.addEventListener('pointerup', endGesture)
+  card.addEventListener('pointercancel', endGesture)
+  // a hold or a swipe is not a tap
+  card.addEventListener('click', function (e) { if (suppress || moved) { suppress = false; moved = false; e.stopPropagation() } }, true)
+
+  // Row on a computer: fade the edge that has more tiles behind it, arrows scroll by a screen
+  var wrap = row.closest('.mo-wrap')
+  if (wrap) {
+    var edges = function () {
+      wrap.classList.toggle('fade-l', row.scrollLeft > 4)
+      wrap.classList.toggle('fade-r', row.scrollLeft + row.clientWidth < row.scrollWidth - 4)
+    }
+    row.addEventListener('scroll', edges, { passive: true }); addEventListener('resize', edges); edges()
+    wrap.querySelector('.mo-arrow-l').onclick = function () { row.scrollBy({ left: -row.clientWidth * 0.8 }) }
+    wrap.querySelector('.mo-arrow-r').onclick = function () { row.scrollBy({ left: row.clientWidth * 0.8 }) }
+  }
+})()
+</script>

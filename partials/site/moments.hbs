@@ -1,0 +1,26 @@
+{{!--
+  "Моменты" on home: tiles like stories, after the projects shelf. Each tile is a Ghost post
+  with the internal tag #moment (hash-moment); its images and videos are the slides, card
+  captions are the captions. Newest change first, so adding a photo to a tile brings it to the
+  front. Home shows 8; with more, the last tile "Все" opens /moments/ (template moments.hbs).
+  The row scrolls sideways; on a computer it fades at the edges and gets arrows.
+  Moment posts are filtered out of the feed in routes.yaml.
+--}}
+{{#get "posts" filter="tag:hash-moment" limit="8" order="updated_at desc" as |moments pages|}}
+{{#if moments}}
+<section class="mo-sec" aria-labelledby="moments-title">
+    <h2 class="month" id="moments-title">Моменты</h2>
+    <div class="mo-wrap">
+        <div class="moments" data-moments>
+            {{#foreach moments}}{{> "site/moment-tile"}}{{/foreach}}
+            {{#if pages.next}}
+            <a class="mo mo-all" href="/moments/"><span class="mo-all-n">{{pages.total}}</span><span>Все</span></a>
+            {{/if}}
+        </div>
+        <button class="mo-arrow mo-arrow-l" type="button" aria-label="Назад" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button class="mo-arrow mo-arrow-r" type="button" aria-label="Дальше" tabindex="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+</section>
+{{> "site/moments-viewer"}}
+{{/if}}
+{{/get}}

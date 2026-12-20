@@ -1,0 +1,9 @@
+{{!< default}}
+{{!-- /moments/ (routes.yaml): every moment as a grid of tiles; the viewer is the same as on home. --}}
+    <h1 class="mo-h1">Моменты</h1>
+    {{#get "posts" filter="tag:hash-moment" limit="all" order="updated_at desc" as |moments|}}
+    <div class="moments mo-grid" data-moments>
+        {{#foreach moments}}{{> "site/moment-tile"}}{{/foreach}}
+    </div>
+    {{/get}}
+{{> "site/moments-viewer"}}
