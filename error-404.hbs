@@ -13,7 +13,7 @@
     </div>
 </article>
 
-{{#get "posts" limit="5" include="tags"}}
+{{#get "posts" limit="5" filter="tag:-hash-moment" include="tags"}}
 {{#if posts}}
 <section class="nf-latest">
     <h2 class="month">Свежие заметки</h2>

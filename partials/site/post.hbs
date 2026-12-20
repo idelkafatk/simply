@@ -89,10 +89,10 @@
 <section class="related" aria-labelledby="related-title">
     <h2 class="block-title" id="related-title">Ещё почитать</h2>
     {{!-- Same primary (first public) tag; the JSONPath tag filter rendered nothing on Ghost 6.73. --}}
-    {{#get "posts" limit="3" filter="tags:{{post.primary_tag.slug}}+id:-{{post.id}}" include="tags" as |related|}}
+    {{#get "posts" limit="3" filter="tags:{{post.primary_tag.slug}}+id:-{{post.id}}+tag:-hash-moment" include="tags" as |related|}}
         {{#foreach related}}{{> "site/row"}}{{/foreach}}
     {{else}}
-        {{#get "posts" limit="3" filter="id:-{{post.id}}" as |latest|}}
+        {{#get "posts" limit="3" filter="id:-{{post.id}}+tag:-hash-moment" as |latest|}}
             {{#foreach latest}}{{> "site/row"}}{{/foreach}}
         {{/get}}
     {{/get}}
