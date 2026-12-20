@@ -11,12 +11,13 @@
 .mo-wrap{position:relative}
 .moments{margin:-6px calc(-1*var(--gutter,16px));padding:6px var(--gutter,16px);display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
 .moments::-webkit-scrollbar{display:none}
-.mo{flex:none;position:relative;width:104px;height:168px;padding:0;border:0;border-radius:16px;background:var(--surface);cursor:pointer;font:inherit;outline:2.5px solid transparent;outline-offset:2px;transition:outline-color .15s;text-decoration:none}
+.mo{flex:none;position:relative;width:112px;height:182px;padding:0;border:0;border-radius:16px;background:var(--surface);cursor:pointer;font:inherit;outline:2.5px solid transparent;outline-offset:2px;transition:outline-color .15s;text-decoration:none}
 .mo.is-new{outline-color:var(--accent)}
 .mo:focus{outline-color:transparent}.mo.is-new:focus{outline-color:var(--accent)}
 .mo:focus-visible{outline-color:var(--text)}
 .mo-tile{position:absolute;inset:0;border-radius:16px;overflow:hidden}
-.mo-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.mo-tile img,.mo-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.mo-tile video{opacity:0;transition:opacity .2s}.mo-tile video.on{opacity:1}
 .mo-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
 .mo:hover .mo-tile img{transform:scale(1.04)}
 .mo-t{position:absolute;left:10px;right:10px;bottom:9px;z-index:1;color:#fff;font-size:13px;font-weight:500;line-height:1.2;text-align:left}
@@ -26,14 +27,12 @@
 .mo-arrow{display:none}
 @media (min-width:641px){
  .moments{margin-left:-6px;margin-right:-6px;padding:6px}
- .mo-wrap.fade-r .moments{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent)}
- .mo-wrap.fade-l .moments{-webkit-mask-image:linear-gradient(90deg,transparent,#000 72px);mask-image:linear-gradient(90deg,transparent,#000 72px)}
- .mo-wrap.fade-l.fade-r .moments{-webkit-mask-image:linear-gradient(90deg,transparent,#000 72px,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,transparent,#000 72px,#000 calc(100% - 72px),transparent)}
- .mo-arrow{position:absolute;top:50%;margin-top:-18px;width:36px;height:36px;border-radius:50%;border:0;background:var(--bg);color:var(--text);box-shadow:0 2px 10px rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .15s,background .15s}
- .mo-arrow:hover{background:var(--surface)}
+ .mo{width:128px;height:208px}
+ .mo-arrow{position:absolute;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:12px;border:0;background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .15s,background .15s}
+ .mo-arrow:hover{background:color-mix(in srgb,var(--text) 9%,var(--bg))}
  .mo-arrow:focus:not(:focus-visible){outline:none}
- .mo-arrow-l{left:-6px}.mo-arrow-r{right:-6px}
- .mo-wrap.fade-l .mo-arrow-l,.mo-wrap.fade-r .mo-arrow-r{opacity:1;pointer-events:auto}
+ .mo-arrow-l{left:8px}.mo-arrow-r{right:8px}
+ .mo-wrap:hover.fade-l .mo-arrow-l,.mo-wrap:hover.fade-r .mo-arrow-r,.mo-wrap.fade-l .mo-arrow-l:focus-visible,.mo-wrap.fade-r .mo-arrow-r:focus-visible{opacity:1;pointer-events:auto}
 }
 .mo-h1{font-size:30px;font-weight:700;margin:24px 0 20px}
 .mo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;overflow:visible;margin:0 0 40px;padding:0}
@@ -58,7 +57,9 @@
 .mv-head b{font-weight:600}.mv-head em{font-style:normal;opacity:.75}
 .mv-ibtn{width:44px;height:44px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:color .15s}
 .mv-ibtn:hover{color:var(--accent)}
-.mv-snd{margin-left:auto}.mv-snd[hidden]+.mv-x{margin-left:auto}
+.mv-sub{margin-left:6px;height:30px;padding:0 12px;font-size:13px}
+.mv-snd{margin-left:auto}
+.mv-ibtn.is-done{color:var(--accent)}
 .mv-cap{position:absolute;left:18px;right:18px;bottom:22px;z-index:2;font-size:17px;line-height:1.4}
 .mv-tap{position:absolute;top:80px;bottom:0;z-index:1;cursor:pointer}
 .mv-tap.l{left:0;width:35%}.mv-tap.r{right:0;width:65%}
@@ -85,6 +86,8 @@
   var X = svg('M18 6L6 18M6 6l12 12')
   var MUTE = svg('M11 5 6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6')
   var SOUND = svg('M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14')
+  var SHARE = svg('M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13')
+  var CHECK = svg('M20 6 9 17l-5-5')
   var A = function (r) { return svg(r ? 'm9 6 6 6-6 6' : 'm15 6-6 6 6 6', 20) }
 
   // Slides of every tile, read from the post content in its <template>
@@ -105,7 +108,7 @@
     var tile = b.querySelector('.mo-tile'), first = slides[0]
     if (!tile.querySelector('img') && first && (first.poster || !first.video)) tile.innerHTML = '<img src="' + (first.poster || first.src) + '" alt="" loading="lazy">'
     if (seen[b.dataset.id] !== b.dataset.upd) b.classList.add('is-new')
-    return { el: b, slides: slides, month: new Date(b.dataset.date).toLocaleDateString('ru', { month: 'long' }) }
+    return { el: b, slug: b.dataset.slug, slides: slides, month: new Date(b.dataset.date).toLocaleDateString('ru', { month: 'long' }) }
   }).filter(function (g) { return g.slides.length })
 
   var gi = 0, si = 0, timer, last, token = 0, cache = {}, run = null, paused = false
@@ -127,13 +130,17 @@
       '<span class="dots-loader" aria-hidden="true"><span></span><span></span><span></span></span>' +
       '<div class="mv-bars">' + g.slides.map(function (_, i) { return '<i class="' + (i < si ? 'done' : '') + '"><b></b></i>' }).join('') + '</div>' +
       '<div class="mv-head"><img src="' + avatar + '" alt=""><b>idel</b><em>' + g.month + '</em>' +
-      '<button class="mv-ibtn mv-snd" type="button" aria-label="Звук"' + (s.video ? '' : ' hidden') + '>' + (muted ? MUTE : SOUND) + '</button>' +
+      '<button class="btn btn-sm mv-sub" type="button" data-subscribe-open aria-haspopup="dialog">Подписаться</button>' +
+      '<button class="mv-ibtn mv-snd" type="button" aria-label="Звук"' + (s.video ? '' : ' style="visibility:hidden"') + '>' + (muted ? MUTE : SOUND) + '</button>' +
+      '<button class="mv-ibtn mv-share" type="button" aria-label="Поделиться">' + SHARE + '</button>' +
       '<button class="mv-ibtn mv-x" type="button" aria-label="Закрыть">' + X + '</button></div>' +
       '<div class="mv-tap l"></div><div class="mv-tap r"></div>' +
       (s.cap ? '<div class="mv-cap">' + s.cap + '</div>' : '') +
       '<button class="mv-nav mv-prev" type="button" aria-label="Назад">' + A(0) + '</button><button class="mv-nav mv-next" type="button" aria-label="Дальше">' + A(1) + '</button>'
     var media = card.querySelector('.mv-media'), bar = card.querySelector('.mv-bars i:nth-child(' + (si + 1) + ') b')
     card.querySelector('.mv-x').onclick = close
+    card.querySelector('.mv-sub').onclick = function () { close() } // the theme opens the subscribe window from data-subscribe-open
+    card.querySelector('.mv-share').onclick = function () { share(g, this) }
     card.querySelector('.l').onclick = back
     card.querySelector('.r').onclick = fwd
     card.querySelector('.mv-prev').onclick = back
@@ -159,15 +166,58 @@
     if (mv.hidden) { last = kb ? document.activeElement : null; if (!kb && document.activeElement) document.activeElement.blur(); mv.hidden = false; document.documentElement.style.overflow = 'hidden' }
     render()
   }
-  function close () { token++; clearTimeout(timer); mv.hidden = true; card.innerHTML = ''; document.documentElement.style.overflow = ''; if (last) last.focus() }
+  function close () { token++; clearTimeout(timer); mv.hidden = true; card.innerHTML = ''; if (location.hash) history.replaceState(null, '', location.pathname + location.search); document.documentElement.style.overflow = ''; if (last) last.focus() }
   function fwd () { if (si < groups[gi].slides.length - 1) { si++; render() } else if (gi < groups.length - 1) open(gi + 1); else close() }
   function back () { if (si > 0) { si--; render() } else if (gi > 0) open(gi - 1) }
+  // On a computer a tile whose moment opens with a video plays it silently under the mouse
+  var hoverOk = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches
   groups.forEach(function (g, i) {
     g.el.onclick = function (e) { open(i, 0, e.detail === 0) }
-    g.el.addEventListener('pointerenter', function () { preload(g.slides[0]) })
+    var first = g.slides[0], tile = g.el.querySelector('.mo-tile'), pv
+    g.el.addEventListener('pointerenter', function (e) {
+      preload(first)
+      if (!hoverOk || e.pointerType !== 'mouse' || !first.video) return
+      pv = document.createElement('video'); pv.muted = true; pv.loop = true; pv.playsInline = true; pv.src = first.src
+      pv.addEventListener('playing', function () { pv && pv.classList.add('on') }, { once: true })
+      tile.appendChild(pv); pv.play().catch(function () {})
+    })
+    g.el.addEventListener('pointerleave', function () { if (pv) { pv.pause(); pv.remove(); pv = null } })
   })
   mv.addEventListener('click', function (e) { if (e.target === mv) close() })
   document.addEventListener('keydown', function (e) { if (mv.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') fwd(); if (e.key === 'ArrowLeft') back() })
+
+  // A moment has its own link: /moments/#slug opens it (home shows only 8, the grid has all)
+  function link (g) { return location.origin + '/moments/#' + g.slug }
+  function share (g, btn) {
+    var url = link(g)
+    pause()
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) return navigator.share({ url: url }).catch(function () {}).then(resume)
+    var done = function () { btn.innerHTML = CHECK; btn.classList.add('is-done'); setTimeout(function () { if (btn.isConnected) { btn.innerHTML = SHARE; btn.classList.remove('is-done') } }, 1500); resume() }
+    ;(navigator.clipboard && isSecureContext ? navigator.clipboard.writeText(url) : Promise.reject(new Error())).then(done, function () {
+      var t = document.createElement('textarea'); t.value = url; t.style.position = 'fixed'; t.style.left = '-9999px'; document.body.appendChild(t); t.select()
+      try { document.execCommand('copy') } catch (e) {} t.remove(); done()
+    })
+  }
+  function fromHash () {
+    var slug = decodeURIComponent(location.hash.slice(1))
+    for (var i = 0; i < groups.length; i++) if (groups[i].slug === slug) return open(i)
+  }
+  if (location.hash) fromHash()
+  addEventListener('hashchange', fromHash)
+
+  // Mouse wheel and the up and down keys move between moments, as in a video feed
+  var wheelAt = 0
+  mv.addEventListener('wheel', function (e) {
+    e.preventDefault()
+    if (Math.abs(e.deltaY) < 20 || Date.now() - wheelAt < 600) return
+    wheelAt = Date.now()
+    if (e.deltaY > 0) gi < groups.length - 1 ? open(gi + 1) : close(); else if (gi > 0) open(gi - 1)
+  }, { passive: false })
+  document.addEventListener('keydown', function (e) {
+    if (mv.hidden) return
+    if (e.key === 'ArrowDown') { e.preventDefault(); gi < groups.length - 1 ? open(gi + 1) : close() }
+    if (e.key === 'ArrowUp') { e.preventDefault(); if (gi > 0) open(gi - 1) }
+  })
 
   // Hold to pause; on a phone swipe sideways for the next or previous moment, down to close
   function pause () {
