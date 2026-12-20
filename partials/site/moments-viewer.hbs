@@ -9,7 +9,7 @@
 <style>
 .mo-sec{margin-top:8px;margin-bottom:28px}
 .mo-wrap{position:relative}
-.moments{margin:0 calc(-1*var(--gutter,16px));padding:4px var(--gutter,16px);display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.moments{margin:-6px calc(-1*var(--gutter,16px));padding:6px var(--gutter,16px);display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
 .moments::-webkit-scrollbar{display:none}
 .mo{flex:none;position:relative;width:104px;height:168px;padding:0;border:0;border-radius:16px;background:var(--surface);cursor:pointer;font:inherit;outline:2.5px solid transparent;outline-offset:2px;transition:outline-color .15s;text-decoration:none}
 .mo.is-new{outline-color:var(--accent)}
@@ -25,7 +25,7 @@
 .mo-all-n{font-size:22px;font-weight:600}
 .mo-arrow{display:none}
 @media (min-width:641px){
- .moments{margin-left:0;margin-right:0;padding:4px 3px}
+ .moments{margin-left:-6px;margin-right:-6px;padding:6px}
  .mo-wrap.fade-r .moments{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 72px),transparent)}
  .mo-wrap.fade-l .moments{-webkit-mask-image:linear-gradient(90deg,transparent,#000 72px);mask-image:linear-gradient(90deg,transparent,#000 72px)}
  .mo-wrap.fade-l.fade-r .moments{-webkit-mask-image:linear-gradient(90deg,transparent,#000 72px,#000 calc(100% - 72px),transparent);mask-image:linear-gradient(90deg,transparent,#000 72px,#000 calc(100% - 72px),transparent)}
@@ -36,7 +36,7 @@
  .mo-wrap.fade-l .mo-arrow-l,.mo-wrap.fade-r .mo-arrow-r{opacity:1;pointer-events:auto}
 }
 .mo-h1{font-size:30px;font-weight:700;margin:24px 0 20px}
-.mo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;overflow:visible;margin:0 0 40px;padding:3px}
+.mo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;overflow:visible;margin:0 0 40px;padding:0}
 .mo-grid .mo{width:auto;height:auto;aspect-ratio:9/14}
 @media (max-width:640px){.mo-grid{grid-template-columns:repeat(3,1fr);gap:8px}}
 .mv{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:rgba(10,10,12,.88);backdrop-filter:blur(8px);--cw:calc(min(88vh,820px)*9/16)}
