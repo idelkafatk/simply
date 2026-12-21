@@ -146,6 +146,7 @@
   }
   .mo-arrow {
     position: absolute;
+    z-index: 5;
     top: 50%;
     margin-top: -22px;
     width: 44px;
